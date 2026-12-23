@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANFerry · 局域网快传</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/transfer/" class="brand"><span class="logo" aria-hidden="true">⇄</span><span>LANFerry<small>局域网快传</small></span></a>
+    <div class="network">
+      <div class="network-title"><i id="indicator"></i><strong id="connection">正在连接</strong></div>
+      <label for="addresses">局域网访问地址</label>
+      <select id="addresses" aria-label="局域网访问地址"></select>
+      <button id="copy" type="button" disabled>复制地址</button>
+      <p>让同一网络下的设备打开此地址，即可收发文件。</p>
+      <details class="offline-help">
+        <summary>没有外网时怎么用？</summary>
+        <ol>
+          <li>有 Wi‑Fi 路由器时，两台设备连同一个 Wi‑Fi，路由器无需接入互联网。</li>
+          <li>没有路由器时，用手机开热点，让运行网页服务的电脑连上热点。其他接收设备也连这个热点，开热点的手机可直接尝试访问。若手机允许，可关闭移动数据。</li>
+          <li>连接后点「刷新地址」，选择电脑连接该网络的网卡，再让接收设备打开该地址。</li>
+        </ol>
+        <p>两台设备之间需要有连接，才能传输新文件。</p>
+        <button id="refresh-addresses" type="button">刷新地址</button>
+      </details>
+      <span id="copy-status" class="sr-only" role="status"></span>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <h1>文件传输</h1>
+      <p>文件在设备之间通过局域网传输，无需接入互联网。</p>
+    </header>
+
+    <section id="send" aria-labelledby="send-title">
+      <div class="section-heading"><h2 id="send-title">发送文件</h2></div>
+      <div id="drop" class="drop">
+        <span class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        </span>
+        <h3>拖拽文件到这里</h3>
+        <p>可同时选择多个文件</p>
+        <button type="button" class="primary" id="choose">选择文件</button>
+        <input id="file-input" type="file" multiple hidden>
+      </div>
+      <ul id="uploads" class="uploads" aria-label="上传进度" hidden></ul>
+    </section>
+
+    <section id="receive" aria-labelledby="receive-title">
+      <div class="section-heading">
+        <h2 id="receive-title">接收文件 <span id="count" class="count" hidden></span></h2>
+        <button id="refresh" type="button" class="secondary"><span aria-hidden="true">↻</span> 刷新</button>
+      </div>
+      <p id="file-notice" class="file-notice" role="status" hidden></p>
+      <div class="files">
+        <div class="file-head" aria-hidden="true"><span>文件名</span><span>大小</span><span>上传时间</span><span>操作</span></div>
+        <ul id="file-list" aria-label="共享文件" hidden></ul>
+        <div id="placeholder" class="placeholder" role="status">
+          <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+          <strong id="placeholder-title">正在加载文件…</strong>
+          <p id="placeholder-note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
